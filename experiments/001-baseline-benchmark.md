@@ -1,6 +1,6 @@
 # 001: Do we need a new model at all?
 
-Status: planned, awaiting approval
+Status: approved, not started
 Verdict: -
 
 ## 1. Research
@@ -21,7 +21,7 @@ Verdict: -
 - **Reject if:** any of those three is false. Report each part separately.
 - **Project decision:** if a model with a usable licence scores at least 90% on every condition and runs faster than real time on one CPU core, we skip training and build the tool.
 - **Budget:** no GPU hours; this Mac only.
-- **Approved by / date:**
+- **Approved by / date:** R V Abhishek, 2026-12-30. Covers downloading AVbook (about 8.4 GB) and up to 5 GB of extra talking-head clips, and running the third-party MTD-VocaLiST code and weights on this Mac.
 
 ## 3. Implement
 Not started.
