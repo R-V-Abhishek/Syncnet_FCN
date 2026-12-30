@@ -2,6 +2,8 @@
 
 Evidence from the code, Git history and the checkpoints on the project's Hugging Face Space (`syncnet_fcn_epoch1.pth`, `syncnet_fcn_epoch2.pth`). Benchmarked in [cycle 001](../experiments/001-baseline-benchmark.md): the shipped model recovers 1% of audio shifts.
 
+The training scripts named here were removed on 2026-12-30; see commit `0c3d663`.
+
 ## 1. Training saw almost only "in sync" examples (confirmed from the numbers)
 
 The loss was `BCEWithLogitsLoss` applied to a softmax probability, which lies between 0 and 1. That bounds it:

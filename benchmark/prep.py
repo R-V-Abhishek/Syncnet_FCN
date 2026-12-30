@@ -85,7 +85,7 @@ def face_boxes(det, frames):
 
 
 def syncnet_crop(frames, boxes, out=224, cs=0.4):
-    """Same crop as crop_video() in run_pipeline.py."""
+    """Same crop as crop_video() in run_pipeline.py of joonson/syncnet_python."""
     s = medfilt(np.maximum(boxes[:, 3] - boxes[:, 1], boxes[:, 2] - boxes[:, 0]) / 2, 13)
     y, x = medfilt((boxes[:, 1] + boxes[:, 3]) / 2, 13), medfilt((boxes[:, 0] + boxes[:, 2]) / 2, 13)
     # medfilt zero-pads: restore the ends
