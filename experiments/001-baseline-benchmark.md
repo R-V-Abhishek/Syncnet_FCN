@@ -1,7 +1,7 @@
 # 001: Do we need a new model at all?
 
-Status: running
-Verdict: -
+Status: tested, waiting for the decision to be agreed
+Verdict: rejected (proposed)
 
 ## 1. Research
 - **Known:** published models exceed 99% on LRS2 with 15 frames of context. The current FCN was almost certainly trained only on "in sync" labels. See [prior art](../docs/prior-art.md) and [findings](../docs/current-model-findings.md).
@@ -43,6 +43,55 @@ Fixed after checking the harness on three development clips (`example.avi`, two 
 - **AVbook rig:** the sound arrives 33 to 37 ms after the picture, about 0.9 frames (median per video; 122 LED flashes in 4 clapperboard videos, `benchmark/clapper.py`).
 - **Code:** `benchmark/`. FCN and face detector weights come from the project's Hugging Face Space and match the hashes in commit `f4c60cc`. MTD-VocaLiST is at commit `5795416`.
 - **Sanity checks (development clips, `benchmark/check.py`):** shifts are sample-exact; SyncNet and MTD-VocaLiST both give the known 3-frame answer for `example.avi`; the MTD adapter equals the authors' own forward pass; GPU and CPU agree for all four models; the shipped FCN loader does load its trained weights.
+- **Runs:** all four models scored all 125 TalkingHead clips and 30 AVbook passages in 4 conditions, with no failed items. One MTD run was stopped by hand and restarted as three parts for speed; its finished rows were kept. MTD ran partly on GPU and partly on CPU, which agree to about 1e-6.
+- **Departures from the plan:** only the first 1.4 GB of `AVbook.zip` was downloaded, which held the 30 passages needed, so that file's checksum was not verified. The clapperboard file's was.
 
 ## 4. Test
-Not started.
+
+### Planned result
+Share of shifts recovered within 1 frame, 125 TalkingHead clips, 95% interval in brackets. The constant answer scores 0% everywhere.
+
+| Model | Clean | Compressed | Babble noise | Low resolution |
+|---|---|---|---|---|
+| SyncNet | 78.3 (72-84) | 72.6 (66-79) | 70.7 (65-76) | 79.5 (73-85) |
+| MTD-VocaLiST | 78.3 (72-84) | 69.3 (63-76) | 74.6 (69-80) | 77.6 (71-84) |
+| FCN as shipped | 1.1 (1-2) | 1.3 (1-2) | 2.1 (1-3) | 0.7 (0-1) |
+| FCN, scaling and crop fixed | 4.8 (3-7) | 4.8 (3-7) | 6.2 (5-8) | 5.0 (3-7) |
+
+| Part of the hypothesis | Threshold | Measured | Held? |
+|---|---|---|---|
+| SyncNet is accurate on clean clips | at least 90% | 78.3% | No |
+| SyncNet loses accuracy on a degraded condition | at least 10 points | 7.6 points at most (noise, 1.5 to 13.5) | No |
+| The shipped FCN is no better than a constant | at most 5 points above | 1.1 points above | Yes |
+
+**Verdict: rejected**, because two of the three parts failed.
+
+### AVbook (2 speakers, 30 passages, studio quality)
+SyncNet and MTD both recover 100% of clean shifts, and 86% and 84% in babble. Both read an unshifted offset of +1 frame, which matches the clapperboard (+0.9). So the harness has no visible timing bias.
+
+### Speed, one M3 CPU thread
+
+| Step | Parameters | CPU seconds per second of video |
+|---|---|---|
+| SyncNet, 31 offsets | 13.6M | 0.39 |
+| MTD-VocaLiST, 31 offsets | 13.3M | 2.04 |
+| FCN | 14.8M | 0.14 |
+| Face detection (S3FD), every frame | 22.5M | 1.99 |
+
+### Why clean accuracy is low
+- **Clips with nothing to match:** on the 21 clips labelled in advance, SyncNet scores 43%. On the other 104 it scores 85.5% clean and MTD 84.7%.
+- **Clips that are out of sync to begin with:** among those 104, about 32 have an own offset beyond 3 frames and about 9 beyond the 15-frame search range. The plan's metric cannot score these fully.
+- **Exploratory, added after seeing the results:** leaving out shifts that fall outside the search range, SyncNet scores 93% clean, 95% low resolution, 82% compressed and 64% in babble; MTD scores 89, 88, 74 and 70 (`001/exploratory-in-range.txt`). The offsets used come from the two models themselves, which favours them. This suggests the hypothesis about SyncNet may be right, but it does not change the verdict.
+- **The FCN is broken, not just badly fed.** Correcting its input scaling and crop does not rescue it.
+
+### Limits
+One 25-frame window per clip. Labels were made by eye from still frames, by the AI, without listening. The noise, compression and resolution levels are single, arbitrary settings. Face boxes came from clean video.
+
+### Proposed decision
+1. No existing model passes the project rule: none reaches 90% in every condition, and neither strong model has a clear licence for its weights. So a new model is still justified.
+2. Retire the FCN.
+3. Aim the new model at noise and compression. Low resolution at a 40-pixel face costs almost nothing.
+4. Speed target: SyncNet already runs faster than real time. Face detection is five times slower than SyncNet, so the tool needs a lighter detector or fewer detections more than it needs a smaller sync model.
+5. Next cycle (002): fix the benchmark before training. Screen clips for visible speech, estimate each clip's own offset with a wider search, then freeze it and re-run these baselines.
+
+Raw scores are kept locally in `data/bench/out_th` and `data/bench/out_av`; tables and manifests are in `001/`.

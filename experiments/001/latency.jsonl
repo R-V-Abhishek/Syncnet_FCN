@@ -1,0 +1,4 @@
+{"model": "syncnet", "params": 13631616, "cpu_s_per_window": 0.391, "cpu_s_per_video_s": 0.391, "min": 0.386, "max": 0.403, "peak_rss_mb": 1632}
+{"model": "mtd", "params": 13280961, "cpu_s_per_window": 2.041, "cpu_s_per_video_s": 2.041, "min": 2.03, "max": 2.1, "peak_rss_mb": 3846}
+{"model": "fcn_shipped", "params": 14833250, "cpu_s_per_window": 0.314, "cpu_s_per_video_s": 0.143, "min": 0.309, "max": 0.319, "peak_rss_mb": 1227}
+{"model": "face detection (S3FD)", "params": 22459110, "cpu_s_per_frame": 0.079, "cpu_s_per_video_s": 1.99}
