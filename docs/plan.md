@@ -56,26 +56,9 @@ Each stage ends with a gate: evidence is written down, and you decide whether to
 
 The M3 (16 GB) handles data preparation, debugging and CPU timing. Training goes to Kaggle's free GPUs, about 30 hours a week in 12-hour sessions according to third-party guides, so training must resume from checkpoints.
 
-## Learning AI-DLC here
+## How we work
 
-[AI-DLC](https://github.com/awslabs/aidlc-workflows) is AWS's method for building software with AI: the AI plans, asks and implements, while a person approves each decision.
-
-| Idea | Meaning | In this project |
-|---|---|---|
-| Inception | Turn intent into requirements and units of work | Agree the targets; stage 0 results feed the requirements |
-| Construction | Design, build and test each unit | Harness, data, training, export and CLI are separate units |
-| Operation | Deploy and observe | Mostly skipped; releasing the CLI is the nearest thing |
-| Unit of work | A piece that can be built on its own | One per item above |
-| Bolt | A short cycle of hours or days | One experiment or one unit |
-| Approval gate | A person signs off before the next stage | The gates above |
-
-**Where it does not fit:** AI-DLC assumes that the requirements can be known up front. Model training is uncertain, and it has no research profile. So use it for the software units, and give each experiment a one-page record: hypothesis, one change, result, decision.
-
-**Setup, tested in a throwaway folder with v2.12.0:**
-- Start with the `poc` scope for stage 0 (5 working stages), then `classic` for the real build.
-- It adds about 400 files (15 MB) under `.claude/` and `aidlc/`, and a launcher in `~/.local/bin`.
-- It registers hooks on 9 Claude Code events and pre-approves project file edits, subagents (`Task`) and web search. Remove `Task` from the allow list, because it conflicts with your rule on limiting subagents.
-- Verify the installer first: `gh attestation verify` passed for v2.12.0.
+We use our own experiment cycle, Research, Plan, Implement, Test, described in [lifecycle.md](lifecycle.md). The stages above are the roadmap, and each one takes as many cycles as it needs. Stage 0 is [cycle 001](../experiments/001-baseline-benchmark.md).
 
 ## Risks
 
