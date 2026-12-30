@@ -1,6 +1,6 @@
 # Rebuild plan
 
-Status: **proposed**, 2026-12-30. See [prior-art.md](prior-art.md) and [current-model-findings.md](current-model-findings.md).
+Status: **proposed**, 2026-12-30. Stage 0 has been measured in [cycle 001](../experiments/001-baseline-benchmark.md); the targets and stages below were written before it and have not been revised. See [prior-art.md](prior-art.md) and [current-model-findings.md](current-model-findings.md).
 
 ## Goal
 
@@ -29,7 +29,7 @@ Each stage ends with a gate: evidence is written down, and you decide whether to
 - **Gate:** if an existing model is already small, fast, robust and usable under its licence, drop the new model and build only the tool.
 
 ### 1. Data
-- Start with GRID (16 GB) and one VividHead part (about 23 GB). This Mac has 48 GB free, so process one part at a time and keep only mouth crops and audio.
+- Start with GRID (16 GB) and one VividHead part (about 23 GB). Disk space on this Mac is limited (68 GB free on 2026-12-30), so process one part at a time and keep only mouth crops and audio.
 - Split by speaker or source video, never by clip. Remove duplicates across splits. Store a manifest with hashes.
 - Use existing datasets built from YouTube, starting with TalkingHead-1KH, instead of collecting our own. Check a sample for sync, voiceover and duplicates first; publication does not mean the sync was checked.
 - Use AVbook as the known-offset set: its clapperboard videos give the recording setup's true offset.

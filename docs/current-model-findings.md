@@ -1,6 +1,6 @@
 # What went wrong in the current FCN model
 
-Evidence from the code, Git history and the checkpoints on the project's Hugging Face Space (`syncnet_fcn_epoch1.pth`, `syncnet_fcn_epoch2.pth`). No inference benchmark has been run yet.
+Evidence from the code, Git history and the checkpoints on the project's Hugging Face Space (`syncnet_fcn_epoch1.pth`, `syncnet_fcn_epoch2.pth`). Benchmarked in [cycle 001](../experiments/001-baseline-benchmark.md): the shipped model recovers 1% of audio shifts.
 
 ## 1. Training saw almost only "in sync" examples (confirmed from the numbers)
 
@@ -15,7 +15,7 @@ Epoch 2 stored an average loss of **0.31326182** and accuracy of 100.0%. That is
 
 ## 2. Input scaling does not match the frozen weights (confirmed in code)
 
-The original SyncNet takes BGR frames with values 0-255. The FCN path feeds RGB scaled to 0-1 into convolution layers taken from SyncNet, and those layers stayed unchanged between the two epochs. Effect on output: not yet measured.
+The original SyncNet takes BGR frames with values 0-255. The FCN path feeds RGB scaled to 0-1 into convolution layers taken from SyncNet, and those layers stayed unchanged between the two epochs. Correcting this together with the face crop raises recovery only from 1% to 5% (cycle 001).
 
 ## 3. No face crop (confirmed in code)
 

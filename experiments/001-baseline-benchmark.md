@@ -1,7 +1,7 @@
 # 001: Do we need a new model at all?
 
-Status: tested, waiting for the decision to be agreed
-Verdict: rejected (proposed)
+Status: done
+Verdict: rejected (agreed by R V Abhishek, 2026-12-30)
 
 ## 1. Research
 - **Known:** published models exceed 99% on LRS2 with 15 frames of context. The current FCN was almost certainly trained only on "in sync" labels. See [prior art](../docs/prior-art.md) and [findings](../docs/current-model-findings.md).
@@ -87,7 +87,9 @@ SyncNet and MTD both recover 100% of clean shifts, and 86% and 84% in babble. Bo
 ### Limits
 One 25-frame window per clip. Labels were made by eye from still frames, by the AI, without listening. The noise, compression and resolution levels are single, arbitrary settings. Face boxes came from clean video.
 
-### Proposed decision
+### Proposed next steps
+The verdict is agreed. The points below are proposals from the session that ran this cycle; cycle 002 is to be planned afresh and may disagree with them.
+
 1. No existing model passes the project rule: none reaches 90% in every condition, and neither strong model has a clear licence for its weights. So a new model is still justified.
 2. Retire the FCN.
 3. Aim the new model at noise and compression. Low resolution at a 40-pixel face costs almost nothing.
