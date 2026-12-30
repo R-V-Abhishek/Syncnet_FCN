@@ -38,6 +38,9 @@ Fixed after checking the harness on three development clips (`example.avi`, two 
 - **Intervals:** 95% bootstrap over clips.
 
 ## 3. Implement
+- **Clips:** 125 of 130 prepared; 5 skipped (unsteady or missing face). Audio and video streams start together in all 130 sources, so cutting did not shift the sound.
+- **Labels:** 21 of the 125 clips show no speech movement, a hidden mouth or a cut (`001/clip-labels.json`). They were labelled by eye before any score was read. The planned result uses all 125 clips; the 104 others are a secondary view added after the plan.
+- **AVbook rig:** the sound arrives 33 to 37 ms after the picture, about 0.9 frames (median per video; 122 LED flashes in 4 clapperboard videos, `benchmark/clapper.py`).
 - **Code:** `benchmark/`. FCN and face detector weights come from the project's Hugging Face Space and match the hashes in commit `f4c60cc`. MTD-VocaLiST is at commit `5795416`.
 - **Sanity checks (development clips, `benchmark/check.py`):** shifts are sample-exact; SyncNet and MTD-VocaLiST both give the known 3-frame answer for `example.avi`; the MTD adapter equals the authors' own forward pass; GPU and CPU agree for all four models; the shipped FCN loader does load its trained weights.
 

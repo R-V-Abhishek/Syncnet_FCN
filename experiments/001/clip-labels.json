@@ -1,0 +1,30 @@
+{
+ "rule": "Labelled by eye from 9 mouth crops across the 25-frame window, before any benchmark score was read. Only clear cases are listed; every other clip counts as visibly talking.",
+ "no_speech_movement": [
+  "th_-FbPk4SmV0M",
+  "th_-J3Z1m6vrCs",
+  "th_1O3ghiyirvU",
+  "th_1WOs6S0VrlA",
+  "th_2O_SN4pg-lk",
+  "th_3ZLYs6Wj51s",
+  "th_3fyphrZ-yUc",
+  "th_3ytLt3BDqFU",
+  "th_465Wt-eX2RY",
+  "th_7dLu8wqYpJw",
+  "th_CfKy85LA_bs",
+  "th_Ckrrk5oBneA",
+  "th_DrDOMMmwPvI",
+  "th_G2tfebkUbPo",
+  "th_HA8PjarK2mo",
+  "th_UPRvrLsqN8U"
+ ],
+ "mouth_hidden": [
+  "th_0NLQfXOo0dM",
+  "th_FAf0YtSelug",
+  "th_jOj_NSDXMz0"
+ ],
+ "cut_or_mouth_leaves_crop": [
+  "th_5ty6o1t2emk",
+  "th_WTxTntSi6Jw"
+ ]
+}
