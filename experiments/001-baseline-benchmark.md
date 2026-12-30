@@ -1,6 +1,6 @@
 # 001: Do we need a new model at all?
 
-Status: approved, not started
+Status: running
 Verdict: -
 
 ## 1. Research
@@ -23,8 +23,23 @@ Verdict: -
 - **Budget:** no GPU hours; this Mac only.
 - **Approved by / date:** R V Abhishek, 2026-12-30. Covers downloading AVbook (about 8.4 GB) and up to 5 GB of extra talking-head clips, and running the third-party MTD-VocaLiST code and weights on this Mac.
 
+### Note, 2026-12-30: settings the plan left open
+Fixed after checking the harness on three development clips (`example.avi`, two parts of `videoplayback.mp4`) and before running any model on a benchmark clip.
+
+- **Clips:** the 130 first-listed sources in the first 1 GB of the TalkingHead-1KH archive with a clip of at least 150 frames and 224 pixels; the longest clip of each. Every one that passes preparation is used. A clip is skipped, and counted, if it is too short, has no speech-level sound, or has no steady face. No model's sync score is used to choose clips.
+- **Window:** one per clip, 25 frames, chosen from loudness alone.
+- **About 1 second of context:** SyncNet and MTD-VocaLiST score 5-frame windows, so their scores are averaged over the 21 windows inside 25 frames. The FCN gets 55 frames of both streams, which favours it.
+- **Search range:** -15 to +15 frames for all, as in the published results. A clip whose own offset is beyond about 3 frames therefore cannot be scored correctly at the 12-frame shifts.
+- **FCN as shipped:** its calibration has a slope of -0.5, so it is scored with whichever sign suits it better.
+- **Strong compression:** H.264 at CRF 40 and AAC at 24 kbit/s. **Noise:** six-voice babble at 0 dB. **Low resolution:** face scaled to 40 pixels high and back.
+- **Face boxes** come from the clean video in every condition, so this tests the sync models and not the detector.
+- **Speed:** one CPU thread, full 31-offset search, face detection timed separately.
+- **AVbook:** 15 passages per speaker, reported separately.
+- **Intervals:** 95% bootstrap over clips.
+
 ## 3. Implement
-Not started.
+- **Code:** `benchmark/`. FCN and face detector weights come from the project's Hugging Face Space and match the hashes in commit `f4c60cc`. MTD-VocaLiST is at commit `5795416`.
+- **Sanity checks (development clips, `benchmark/check.py`):** shifts are sample-exact; SyncNet and MTD-VocaLiST both give the known 3-frame answer for `example.avi`; the MTD adapter equals the authors' own forward pass; GPU and CPU agree for all four models; the shipped FCN loader does load its trained weights.
 
 ## 4. Test
 Not started.

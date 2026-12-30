@@ -93,3 +93,7 @@ temp_*/
 # Dataset files (too large) #
 #############################
 temp_dataset/
+
+# Benchmark downloads and run logs
+data/bench/
+logs/
