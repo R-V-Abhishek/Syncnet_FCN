@@ -31,6 +31,9 @@ Each stage ends with a gate: evidence is written down, and you decide whether to
 ### 1. Data
 - Start with GRID (16 GB) and one VividHead part (about 23 GB). This Mac has 48 GB free, so process one part at a time and keep only mouth crops and audio.
 - Split by speaker or source video, never by clip. Remove duplicates across splits. Store a manifest with hashes.
+- Add YouTube recordings: the real-world test set first, then training data. Prefer videos their owners marked Creative Commons. Store video IDs and timestamps, and never redistribute clips.
+- Record a small gold set ourselves, with a clap in each clip, so the true offset can be read from the clip itself.
+- Use LRS2, if access is granted, only to compare with published results. A useful tool should not depend on it for training.
 - Build a separate test set that SyncNet did not filter, with degraded copies: compression, noise, music, low resolution, frame-rate conversion.
 - **Gate:** label balance, failure count and 50 hand-checked clips.
 

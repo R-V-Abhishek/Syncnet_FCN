@@ -48,6 +48,10 @@ Others:
 | LRS3, VoxCeleb2 | No longer distributed by their official sites | Not planned |
 | [VividHead](https://huggingface.co/datasets/Soul-AILab/VividHead) | Ungated, 782 h, 262 GB in 10 tar files. Tagged CC BY 4.0, but the card also says "research and non-commercial purposes" | Main training candidate |
 | [GRID](https://zenodo.org/records/3625687) | CC BY 4.0, 16 GB, 33-34 speakers, fixed sentence grammar | Clean, licence-safe tests and debugging |
+| YouTube, collected by us | Creative Commons videos preferred; YouTube's terms restrict downloading | Real-world test set, then training |
+| Our own recordings with a clap | Ours | Small gold set with a known true offset |
+
+YouTube footage is not new for training: VoxCeleb2, for example, was collected from it. What is scarce is *testing* on messy footage with known shifts.
 
 Two cautions on VividHead:
 
