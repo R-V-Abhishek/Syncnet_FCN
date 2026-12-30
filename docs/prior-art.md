@@ -46,10 +46,11 @@ Others:
 |---|---|---|
 | LRS2 | Academic, non-commercial; needs a signed BBC agreement | Only if access is granted; needed for a direct comparison with the table above |
 | LRS3, VoxCeleb2 | No longer distributed by their official sites | Not planned |
-| [VividHead](https://huggingface.co/datasets/Soul-AILab/VividHead) | Ungated, 782 h, 262 GB in 10 tar files. Tagged CC BY 4.0, but the card also says "research and non-commercial purposes" | Main training candidate |
+| [VividHead](https://huggingface.co/datasets/Soul-AILab/VividHead) | Ungated, 782 h, 262 GB in 10 tar files. Tagged CC BY 4.0, but the card also says "research and non-commercial purposes" | Optional extra; non-commercial wording |
 | [GRID](https://zenodo.org/records/3625687) | CC BY 4.0, 16 GB, 33-34 speakers, fixed sentence grammar | Clean, licence-safe tests and debugging |
-| YouTube, collected by us | Creative Commons videos preferred; YouTube's terms restrict downloading | Real-world test set, then training |
-| Our own recordings with a clap | Ours | Small gold set with a known true offset |
+| [TalkingHead-1KH](https://github.com/tcwang0509/TalkingHead-1KH) | 500k YouTube clips; its authors say the source videos are CC BY 3.0. An unofficial [mirror with audio](https://huggingface.co/datasets/zhangjinyang/TalkingHead-1KH-audio) is 74 GB | First choice for training; separate source videos for testing |
+| [HDTF](https://github.com/MRzzm/HDTF) | About 16 h from YouTube; README says CC BY 4.0 | Extra test or training data |
+| [AVbook](https://zenodo.org/records/8298272) | CC BY 4.0, 10.4 GB, 3.6 h at 119.88 fps, 2 speakers, plus 4 electronic clapperboard videos | Known true offset |
 
 YouTube footage is not new for training: VoxCeleb2, for example, was collected from it. What is scarce is *testing* on messy footage with known shifts.
 
