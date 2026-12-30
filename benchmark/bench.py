@@ -175,8 +175,9 @@ def report(a):
         for r in map(json.loads, open(f)):
             rows.setdefault(r["model"], {}).setdefault(r["cond"], {})[r["clip"]] = r
     clips = set.intersection(*[set(c) for m in rows.values() for c in m.values()])
-    if a.prefix:
-        clips = {c for c in clips if c.startswith(a.prefix)}
+    if a.exclude:
+        lab = json.loads(Path(a.exclude).read_text())
+        clips -= {c for v in lab.values() if isinstance(v, list) for c in v}
     clips = sorted(clips)
     print(f"{len(clips)} clips scored by every model\n\n| Model | Condition | Recovered within 1 frame | 95% CI | Mean error (frames) | Unshifted: median, share within 1 of it |\n|---|---|---|---|---|---|")
     rng = np.random.default_rng(0)
@@ -196,6 +197,22 @@ def report(a):
             out[f"{name}/{cond}"] = {"acc": acc.mean(), "lo": lo, "hi": hi, "mae": err.mean(), "zero_median": md,
                                      "zero_within1": float(np.mean(np.abs(z - md) <= 1))}
             print(f"| {name} | {cond} | {acc.mean():.1%} | {lo:.1%} to {hi:.1%} | {err.mean():.2f} | {md:+.0f}, {np.mean(np.abs(z - md) <= 1):.0%} |")
+    sign = {n: 1 for n in rows}
+    if "fcn_shipped" in rows:       # one sign for the whole model, the one that suits its clean clips
+        P = [predictions(rows["fcn_shipped"]["clean"][c]) for c in clips]
+        sign["fcn_shipped"] = max((1, -1), key=lambda g: np.mean([score_clip(p, g)[0] for p in P]))
+    print("\nDrop from clean, in points, paired by clip (95% CI):")
+    for name in rows:
+        A = {c: np.array([score_clip(predictions(rows[name][c][k]), sign[name])[0] for k in clips])
+             for c in CONDS if c in rows[name]}
+        for c in CONDS[1:]:
+            d = 100 * (A["clean"] - A[c]); lo, hi = np.percentile(d[pick].mean(1), [2.5, 97.5])
+            out[f"{name}/{c}"]["drop"] = [d.mean(), lo, hi]
+            print(f"  {name:12} {c:9} {d.mean():5.1f} ({lo:.1f} to {hi:.1f})")
+    print("\nShare recovered on clean clips, by shift:")
+    for name in rows:
+        P = [predictions(rows[name]["clean"][c]) for c in clips]
+        print(f"  {name:12}", " ".join(f"{s:+d}:{np.mean([abs(sign[name] * (p[s] - p[0]) - s) <= 1 for p in P]):.0%}" for s in SHIFTS if s))
     if a.json:
         Path(a.json).write_text(json.dumps(out, indent=1))
 
@@ -228,5 +245,5 @@ if __name__ == "__main__":
     r.add_argument("--conds", default=",".join(CONDS)); r.set_defaults(fn=run)
     l = sp.add_parser("latency"); l.add_argument("--items", required=True); l.add_argument("--model", choices=MODELS, required=True)
     l.add_argument("--repeats", type=int, default=3); l.set_defaults(fn=latency)
-    q = sp.add_parser("report"); q.add_argument("files", nargs="+"); q.add_argument("--json"); q.add_argument("--prefix"); q.set_defaults(fn=report)
+    q = sp.add_parser("report"); q.add_argument("files", nargs="+"); q.add_argument("--json"); q.add_argument("--exclude", help="clip-labels.json: leave these clips out"); q.set_defaults(fn=report)
     a = p.parse_args(); a.fn(a)
